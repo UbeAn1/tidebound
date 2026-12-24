@@ -1,0 +1,7 @@
+{
+  "name": "tidebound-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TIDEBOUND ATLAS — The Drowned Archipelago: a hand-drawn tidal star-chart open world in Canvas 2D."
+}

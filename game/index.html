@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIDEBOUND ATLAS — The Drowned Archipelago</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#040d18;color:#f6ecd2;font-family:'Segoe UI',Arial,sans-serif}
+body{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#0a2638 0%,#040d18 70%)}
+#stage{position:relative;width:min(100vw,177.7778vh);height:min(56.25vw,100vh)}
+#game{display:block;width:100%;height:100%;background:#061421;touch-action:none;outline:none;box-shadow:0 0 60px rgba(0,0,0,.65)}
+#status{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<main id="stage">
+<canvas id="game" width="1280" height="720" tabindex="0" aria-label="Tidebound Atlas: an open world tide-chart game. Click or press Enter to begin."></canvas>
+<div id="status" aria-live="polite">Loading TIDEBOUND ATLAS…</div>
+</main>
+<noscript>TIDEBOUND ATLAS needs JavaScript enabled to draw its tidal chart world.</noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
