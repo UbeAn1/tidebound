@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover.jpg", "query": "?shot=cover&seed=1" },
+  { "name": "2-lowtide.jpg", "query": "?shot=lowtide&seed=1" },
+  { "name": "3-hightide.jpg", "query": "?shot=hightide&seed=1" },
+  { "name": "4-night-codex.jpg", "query": "?shot=night&seed=1" }
+]
