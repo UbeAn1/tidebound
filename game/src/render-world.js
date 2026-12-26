@@ -43,16 +43,43 @@ function tower(c, bx, by, w, top, tilt, body, roof, pal, clk, o = {}) {
   const cols = w > 50 ? 2 : 1;
   for (let row = 0; row * 46 < h - 60; row++) for (let j = 0; j < cols; j++) { const wx = cols === 1 ? 0 : (j ? w * .19 : -w * .19); win(c, wx, -h + 26 + row * 46, cols === 1 ? w * .26 : w * .2, 15, hash01(row * 5.3 + j * 3.1 + bx * .07) < .5 + pal.dusk * .32); }
   if (o.belfry) {
-    const cy = -h + 26; gl(c, 0, cy, 24, '#ffd27a', .5); c.save(); c.shadowColor = '#ffd27a'; c.shadowBlur = 10; c.beginPath(); c.arc(0, cy, 12, 0, 7); c.fillStyle = '#f8e8c2'; c.fill(); c.restore(); c.strokeStyle = K; c.lineWidth = 1.6; c.stroke();
-    c.beginPath(); c.moveTo(-w * .3, -h + 58); c.lineTo(-w * .3, -h + 104); c.quadraticCurveTo(0, -h + 128, w * .3, -h + 104); c.lineTo(w * .3, -h + 58); c.closePath(); c.fillStyle = '#122c3a'; c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(-9, -h + 100); c.quadraticCurveTo(-9, -h + 66, 0, -h + 62); c.quadraticCurveTo(9, -h + 66, 9, -h + 100); c.lineTo(12, -h + 106); c.lineTo(-12, -h + 106); c.closePath(); c.fillStyle = '#c9963e'; c.fill(); c.stroke();
+    // illuminated clock face under the cornice, hands set to flood (four o'clock)
+    const cy = -h + 31, cr = 16;
+    gl(c, 0, cy, 44, '#ffd27a', .58);
+    c.save(); c.shadowColor = '#ffe1a0'; c.shadowBlur = 16;
+    c.beginPath(); c.arc(0, cy, cr + 3.6, 0, 7); c.fillStyle = '#8b5f25'; c.fill();
+    c.beginPath(); c.arc(0, cy, cr, 0, 7); c.fillStyle = '#fff2cf'; c.fill(); c.restore();
+    c.strokeStyle = K; c.lineWidth = 2; c.beginPath(); c.arc(0, cy, cr + 3.6, 0, 7); c.stroke();
+    c.strokeStyle = '#8b5f25'; c.lineWidth = 1.5; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, r0 = i % 3 === 0 ? cr - 5.4 : cr - 3.2; c.beginPath(); c.moveTo(Math.cos(a) * r0, cy + Math.sin(a) * r0); c.lineTo(Math.cos(a) * (cr - 1), cy + Math.sin(a) * (cr - 1)); c.stroke(); }
+    c.strokeStyle = '#12283a'; c.lineCap = 'round'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, cy); c.lineTo(Math.cos(Math.PI / 6) * (cr - 8), cy + Math.sin(Math.PI / 6) * (cr - 8)); c.stroke();
+    c.lineWidth = 2; c.beginPath(); c.moveTo(0, cy); c.lineTo(5, cy - cr + 4.5); c.stroke();
+    c.fillStyle = '#d9a441'; c.beginPath(); c.arc(0, cy, 2.7, 0, 7); c.fill();
+    // gold cornice band and arched bell chamber with a swinging bronze bell
+    c.fillStyle = '#c9963e'; c.fillRect(-w * .46, -h + 52, w * .92, 5); c.strokeStyle = K; c.lineWidth = 1.4; c.strokeRect(-w * .46, -h + 52, w * .92, 5);
+    c.beginPath(); c.moveTo(-w * .3, -h + 62); c.lineTo(-w * .3, -h + 112); c.quadraticCurveTo(0, -h + 136, w * .3, -h + 112); c.lineTo(w * .3, -h + 62); c.closePath(); c.fillStyle = '#0d2433'; c.fill(); c.strokeStyle = K; c.lineWidth = 2.2; c.stroke();
+    gl(c, 0, -h + 96, 30, '#ffd27a', .5);
+    c.save(); c.translate(0, -h + 68); c.rotate(Math.sin(clk * .0018 + bx * .01) * .08);
+    c.beginPath(); c.moveTo(-11, 6); c.quadraticCurveTo(-12, 30, -14, 36); c.lineTo(14, 36); c.quadraticCurveTo(12, 30, 11, 6); c.quadraticCurveTo(0, 0, -11, 6); c.closePath();
+    const bgr = c.createLinearGradient(-14, 6, 14, 36); bgr.addColorStop(0, '#ffe6a0'); bgr.addColorStop(.55, '#d9a441'); bgr.addColorStop(1, '#9b6d30'); c.fillStyle = bgr; c.fill(); c.strokeStyle = K; c.lineWidth = 1.8; c.stroke();
+    c.fillStyle = '#8b5f25'; c.beginPath(); c.arc(0, 39, 4, 0, 7); c.fill(); c.strokeStyle = K; c.lineWidth = 1.2; c.stroke();
+    c.restore();
   }
   if (o.spire) { c.strokeStyle = '#8b5f25'; c.lineWidth = 3; c.beginPath(); c.arc(0, -h + 28, 14, 0, 7); c.stroke(); c.strokeStyle = '#f6d68a'; c.lineWidth = 1.4; c.stroke(); }
   const wl = o.seaY - by;
   if (wl > -h - 10) { c.strokeStyle = 'rgba(70,130,96,.65)'; c.lineWidth = 3; c.beginPath(); for (let x = -w / 2; x <= w / 2; x += 4) { const y = wl + Math.sin(x * .5 + clk * .002) * 3; x === -w / 2 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }
-  const rh = o.roofH ?? Math.max(26, w * .7); c.beginPath();
-  if (o.dome) { c.ellipse(0, -h, w * .46, rh, 0, Math.PI, Math.PI * 2); c.closePath(); } else { c.moveTo(-w * .58, -h); c.quadraticCurveTo(-w * .3, -h - rh * .45, 0, -h - rh); c.quadraticCurveTo(w * .3, -h - rh * .45, w * .58, -h); c.closePath(); }
-  c.fillStyle = roof; c.fill(); c.strokeStyle = K; c.lineWidth = 2.2; c.stroke(); ln(c, 0, -h - rh, 0, -h - rh - 16, K, 2); c.fillStyle = '#f6d68a'; c.beginPath(); c.arc(0, -h - rh - 17, 3, 0, 7); c.fill(); c.restore();
+  const rh = o.roofH ?? Math.max(26, w * .7);
+  if (o.steeple) {
+    // tall pointed slate steeple with a gold weather-star, unique to the Drowned Belfry
+    c.beginPath(); c.moveTo(-w * .58, -h); c.quadraticCurveTo(-w * .3, -h - rh * .5, -w * .05, -h - rh); c.lineTo(0, -h - rh - 6); c.lineTo(w * .05, -h - rh); c.quadraticCurveTo(w * .3, -h - rh * .5, w * .58, -h); c.closePath();
+    const rg = c.createLinearGradient(-w * .5, -h - rh, w * .5, -h); rg.addColorStop(0, '#3a8a94'); rg.addColorStop(.5, '#2b6f80'); rg.addColorStop(1, '#1c4b5c'); c.fillStyle = rg; c.fill(); c.strokeStyle = K; c.lineWidth = 2.4; c.lineJoin = 'round'; c.stroke();
+    c.strokeStyle = '#e7bd6a'; c.lineWidth = 2; c.beginPath(); c.moveTo(-w * .26, -h - rh * .3); c.lineTo(w * .26, -h - rh * .3); c.stroke();
+    c.save(); c.shadowColor = '#ffd27a'; c.shadowBlur = 10; ln(c, 0, -h - rh, 0, -h - rh - 20, K, 2.4); ln(c, 0, -h - rh, 0, -h - rh - 20, '#e7bd6a', 1.5); star4(c, 0, -h - rh - 13, 6.5, '#ffe6a8', '#8b5f25'); c.restore();
+  } else {
+    c.beginPath();
+    if (o.dome) { c.ellipse(0, -h, w * .46, rh, 0, Math.PI, Math.PI * 2); c.closePath(); } else { c.moveTo(-w * .58, -h); c.quadraticCurveTo(-w * .3, -h - rh * .45, 0, -h - rh); c.quadraticCurveTo(w * .3, -h - rh * .45, w * .58, -h); c.closePath(); }
+    c.fillStyle = roof; c.fill(); c.strokeStyle = K; c.lineWidth = 2.2; c.stroke(); ln(c, 0, -h - rh, 0, -h - rh - 16, K, 2); c.fillStyle = '#f6d68a'; c.beginPath(); c.arc(0, -h - rh - 17, 3, 0, 7); c.fill();
+  }
+  c.restore();
 }
 
 function decor(c, d, pal, clk) {
@@ -81,8 +108,79 @@ function bazaar(c, reg, pal, clk, seaY) {
   }
   c.strokeStyle = K; c.lineWidth = 4.5; c.beginPath(); c.moveTo(x - 64, b - 520); c.quadraticCurveTo(x + 2, b - 470, x + 70, b - 470); c.stroke(); c.strokeStyle = '#b88a45'; c.lineWidth = 2; c.stroke();
   for (let i = 0; i < 5; i++) { const lx = x - 34 + i * 16, ly = b - 486 + Math.abs(i - 2) * 7; gl(c, lx, ly, 22, '#ffc76a', .5); c.fillStyle = '#ffe1a0'; c.beginPath(); c.roundRect(lx - 3.5, ly - 6, 7, 9, 2); c.fill(); }
-  const tw = [[-154, 34, 755, .1, '#a88c6d', '#b05846', {}], [-112, 40, 695, -.13, '#b99a78', '#b05846', {}], [-64, 44, 585, -.07, '#c9ad86', '#2c7c86', { dome: 1 }], [0, 64, 405, .035, '#d8bf98', '#b85a43', { belfry: 1, roofH: 48 }], [70, 48, 528, .11, '#c5a67f', '#2b6f80', { spire: 1 }], [128, 42, 600, .08, '#b8956f', '#b85a43', {}], [176, 36, 710, -.05, '#a98a68', '#2b6f80', {}]];
+  const tw = [[-154, 34, 755, .1, '#a88c6d', '#b05846', {}], [-112, 40, 695, -.13, '#b99a78', '#b05846', {}], [-64, 44, 585, -.07, '#c9ad86', '#2c7c86', { dome: 1 }], [0, 64, 436, .035, '#d8bf98', '#2b6f80', { belfry: 1, steeple: 1, roofH: 60 }], [70, 48, 528, .11, '#c5a67f', '#2b6f80', { spire: 1 }], [128, 42, 600, .08, '#b8956f', '#b85a43', {}], [176, 36, 710, -.05, '#a98a68', '#2b6f80', {}]];
   for (const [dx, w, top, tilt, body, roof, o] of tw) tower(c, x + dx, b, w, top, tilt, body, roof, pal, clk, { ...o, seaY });
+  drownedRoad(c, reg, pal, clk, seaY);
+}
+
+// The Drowned Processional: a timber landing, a flooded stone causeway with lamp beacons and quay stairs
+// linking the western quay, the floating boat and the Belfry. Scenery only — no world/collision data changes.
+function drownedRoad(c, reg, pal, clk, seaY) {
+  const x0 = reg.x0, ground = (x) => groundYAt(x);
+  // 1) timber landing where the western bank slides into the flooded basin
+  const jx0 = x0 + 238, jx1 = x0 + 404, jy = 679;
+  for (const px of [jx0 + 24, jx0 + 62, jx0 + 102, jx0 + 144]) {
+    rr(c, px - 5, jy, 10, 76, 2, '#5a3d2c', K, 2);
+    c.fillStyle = '#c9963e'; c.fillRect(px - 5, jy - 3, 10, 4);
+    c.strokeStyle = 'rgba(30,18,16,.55)'; c.lineWidth = 1; c.beginPath(); for (let yy = jy + 14; yy < jy + 72; yy += 15) { c.moveTo(px - 5, yy); c.lineTo(px + 5, yy); } c.stroke();
+  }
+  rr(c, jx0, jy - 8, jx1 - jx0, 12, 2, '#8a5a3a', K, 2.4);
+  c.fillStyle = 'rgba(255,226,170,.2)'; c.fillRect(jx0 + 2, jy - 7, jx1 - jx0 - 4, 4);
+  c.strokeStyle = 'rgba(40,22,16,.6)'; c.lineWidth = 1.2; c.beginPath(); for (let px = jx0 + 14; px < jx1; px += 14) { c.moveTo(px, jy - 7); c.lineTo(px, jy + 3); } c.stroke();
+  c.save(); c.shadowColor = '#ffd27a'; c.shadowBlur = 9; c.strokeStyle = '#ffe6a8'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(jx0 + 2, jy - 9); c.lineTo(jx1 - 2, jy - 9); c.stroke(); c.restore();
+  for (const [lx, lh] of [[jx0 + 10, 42], [jx1 - 10, 46]]) {
+    ln(c, lx, jy - 8, lx, jy - 8 - lh, K, 3.8); ln(c, lx, jy - 8, lx, jy - 8 - lh, '#b88a45', 2.2);
+    gl(c, lx, jy - 12 - lh, 34, '#ffc76a', .62); rr(c, lx - 5.5, jy - 20 - lh, 11, 13, 3, '#ffe6a8', K, 1.6);
+  }
+  // landing steps down to the causeway
+  for (let i = 0; i < 3; i++) rr(c, x0 + 400 + i * 8, 674 + i * 7, 12, 7, 1.5, '#dccba6', K, 1.8);
+
+  // 2) flooded stone causeway across the bazaar basin on tall piers
+  const deck = 696, d0 = x0 + 400, d1 = x0 + 840, shelf1 = x0 + 1040, stair1 = x0 + 1164;
+  for (const px of [x0 + 438, x0 + 522, x0 + 612, x0 + 704, x0 + 792]) {
+    const gy = ground(px), pgr = c.createLinearGradient(px - 9, 0, px + 9, 0); pgr.addColorStop(0, '#5d6f74'); pgr.addColorStop(.45, '#c9d6cf'); pgr.addColorStop(1, '#526267');
+    rr(c, px - 9, deck, 18, gy - deck, 3, pgr, K, 2.2);
+    c.fillStyle = 'rgba(231,189,106,.8)'; for (let yy = deck + 24; yy < gy - 8; yy += 54) { c.beginPath(); c.arc(px, yy, 2.3, 0, 7); c.fill(); }
+  }
+  const topAt = (x) => x <= d1 ? deck : ground(x) - 2;
+  // road body: basin bridge slabs + shallow shelf paving
+  c.beginPath(); c.moveTo(d0, topAt(d0));
+  for (let x = d0; x <= shelf1; x += 10) c.lineTo(x, topAt(x));
+  for (let x = shelf1; x >= d0; x -= 10) c.lineTo(x, topAt(x) + 15);
+  c.closePath();
+  const rg = c.createLinearGradient(0, 684, 0, 744); rg.addColorStop(0, '#f8e9c4'); rg.addColorStop(.3, '#dcc7a0'); rg.addColorStop(1, '#6d5544'); c.fillStyle = rg; c.fill(); c.strokeStyle = K; c.lineWidth = 2.4; c.lineJoin = 'round'; c.stroke();
+  // bright paved crown along the top of the causeway
+  c.beginPath(); c.moveTo(d0, topAt(d0)); for (let x = d0; x <= shelf1; x += 10) c.lineTo(x, topAt(x)); for (let x = shelf1; x >= d0; x -= 10) c.lineTo(x, topAt(x) + 5); c.closePath(); c.fillStyle = 'rgba(255,246,220,.52)'; c.fill();
+  // slab joints and worn courses
+  c.save(); c.beginPath(); c.moveTo(d0, topAt(d0)); for (let x = d0; x <= shelf1; x += 10) c.lineTo(x, topAt(x)); for (let x = shelf1; x >= d0; x -= 10) c.lineTo(x, topAt(x) + 15); c.closePath(); c.clip();
+  c.strokeStyle = 'rgba(52,34,28,.48)'; c.lineWidth = 1.3; c.beginPath();
+  for (let x = d0 + 14; x < shelf1; x += 25) { const y = topAt(x); c.moveTo(x, y + 3); c.lineTo(x - 3, y + 16); }
+  c.stroke();
+  c.strokeStyle = 'rgba(52,34,28,.3)'; c.lineWidth = 1.1; c.beginPath();
+  for (let x = d0; x <= shelf1; x += 10) { const y = topAt(x) + 8 + Math.sin(x * .07) * 1.2; x === d0 ? c.moveTo(x, y) : c.lineTo(x, y); }
+  c.stroke(); c.restore();
+  // 3) stone stair climbing the eastern bank to the quay and shrine
+  for (let sx = shelf1; sx < stair1; sx += 15) {
+    const y = ground(sx) - 2;
+    rr(c, sx, y - 2, 15, 10, 1.5, '#e3d2ae', K, 1.9);
+    c.fillStyle = 'rgba(255,246,214,.45)'; c.fillRect(sx + 2, y - 1, 11, 2.2);
+    c.save(); c.shadowColor = '#ffd27a'; c.shadowBlur = 7; c.strokeStyle = '#ffe6a8'; c.lineWidth = 2; c.beginPath(); c.moveTo(sx + 1, y - 2); c.lineTo(sx + 14, y - 2); c.stroke(); c.restore();
+  }
+  // luminous gold edge along the whole drowned road, linking landing to belfry to quay
+  c.save(); c.shadowColor = '#ffd27a'; c.shadowBlur = 10; c.strokeStyle = '#ffe6a8'; c.lineWidth = 2.3; c.lineJoin = 'round'; c.beginPath();
+  let first = true; for (let x = d0 + 2; x <= shelf1; x += 10) { const y = topAt(x) - 1; first ? c.moveTo(x, y) : c.lineTo(x, y); first = false; } c.stroke(); c.restore();
+  c.strokeStyle = 'rgba(255,246,214,.55)'; c.lineWidth = 1.1; c.beginPath(); for (let x = d0 + 2; x <= shelf1; x += 10) { const y = topAt(x) + 6; x === d0 + 2 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke();
+  // gold waystones set into the paving
+  for (let dx = d0 + 26; dx <= shelf1 - 14; dx += 68) { const y = topAt(dx) - 3; gl(c, dx, y, 12, '#ffe6a8', .5); diamond(c, dx, y, 3.4, '#fff2c8', '#8b5f25', 1); }
+  // lamp beacons rising above the waterline keep the route readable at thumbnail size
+  for (const lx of [x0 + 414, x0 + 492, x0 + 568, x0 + 646, x0 + 838, x0 + 930, x0 + 1020]) {
+    const by = topAt(lx), lh = 54;
+    ln(c, lx, by, lx, by - lh, K, 4.4); ln(c, lx, by, lx, by - lh, '#c9963e', 2.5);
+    c.fillStyle = '#e7bd6a'; c.beginPath(); c.arc(lx, by - lh - 1, 3.4, 0, 7); c.fill();
+    gl(c, lx, by - lh - 12, 36, '#ffc76a', .68);
+    c.save(); c.shadowColor = '#ffd27a'; c.shadowBlur = 10; rr(c, lx - 6, by - lh - 21, 12, 14, 3, '#ffe6a8', K, 1.6); c.restore();
+    pg(c, [[lx + 2, by - lh - 3], [lx + 17, by - lh + 2], [lx + 2, by - lh + 7]], '#c65e45', K, 1.1);
+  }
 }
 
 function archive(c, reg, pal, clk) {

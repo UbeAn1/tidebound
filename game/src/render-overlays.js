@@ -23,7 +23,13 @@ function title(c, sim, pal, clk) {
   const d = { shadow: true, stroke: 'rgba(5,14,26,.8)', strokeW: 4 };
   T(c, 'DRAG THE MOON TO RAISE & LOWER THE SEA —', 640, 232, 13, '#f8efdc', 'center', FONT_UI, d);
   T(c, 'SAIL THE FLOOD AT HIGH TIDE, WALK THE DROWNED ROADS AT LOW TIDE.', 640, 253, 12, '#a8f0e8', 'center', FONT_UI, d);
-  T(c, SCALE_LINE, 640, 282, 12.4, '#ffdf9c', 'center', FONT_TITLE, d);
+  // large scale ribbon under the title block so the scale string reads even at thumbnail size
+  const sw = 836, sh = 40, sx = 640 - sw / 2, sy = 262;
+  c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 12; c.shadowOffsetY = 4; roundRect(c, sx, sy, sw, sh, 9); c.fillStyle = 'rgba(4,16,28,.86)'; c.fill(); c.restore();
+  roundRect(c, sx, sy, sw, sh, 9); const sg = c.createLinearGradient(sx, sy, sx + sw, sy + sh); sg.addColorStop(0, '#e7bd6a'); sg.addColorStop(.5, '#9b6d30'); sg.addColorStop(1, '#e7bd6a'); c.strokeStyle = sg; c.lineWidth = 1.8; c.stroke();
+  let fs = 22; while (fs > 15 && textWidth(c, SCALE_LINE, fs, 'bold', FONT_TITLE) > sw - 96) fs -= .25;
+  T(c, SCALE_LINE, 640, 289, fs, '#fff3cb', 'center', FONT_TITLE, { shadow: true, shadowColor: 'rgba(0,0,0,.85)', shadowBlur: 4, shadowY: 1, stroke: 'rgba(5,16,26,.55)', strokeW: 2 });
+  diamond(c, sx + 22, sy + sh / 2, 4.6, '#ffe6a8'); diamond(c, sx + sw - 22, sy + sh / 2, 4.6, '#ffe6a8');
   T(c, 'ONE GLOBAL SEA: THE MOON DIAL SHIFTS EVERY SHORE AT ONCE', 640, 488, 9, '#f6d68a', 'center', FONT_UI, { shadow: true });
   ['A/D · ←/→ WALK / ROW    SPACE / W JUMP    Q / E · DRAG THE MOON DIAL · WHEEL SET TIDE', 'F / ENTER TALK · OBSERVE · LIGHT SHRINE · CLAIM RELIC    B CODEX    M / TAB ATLAS', 'T (HOLD) WAIT    R SHRINE RETURN    P / ESC PAUSE    V MUTE    CLICK SUPPORTS PANELS'].forEach((s, i) => T(c, s, 640, 526 + i * 20, 9.6, '#e6f0ea', 'center', FONT_UI, { weight: '600', shadow: true, shadowBlur: 4 }));
   const b = UI_HIT.titleStart, p = .6 + .4 * Math.sin(clk * .004);

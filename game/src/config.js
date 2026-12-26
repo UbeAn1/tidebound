@@ -10,6 +10,6 @@ export const FONT_TITLE = "Georgia, 'Times New Roman', serif", FONT_UI = "'Segoe
 export const COLORS = { ink: '#08141f', moon: '#f6ecd2', brass: '#d9a441', brassLight: '#f6d68a', brassDark: '#8b5f25', cyanSoft: '#a8f4ea', coral: '#c65e45' };
 export const REGION_SHORT = ['BAZAAR', 'LANTERN REEF', 'ARCHIVE', 'CORAL CHOIR', 'BELLWETHER', 'GLASS CAUSEWAY', 'BRINEFALL', 'MOONWELL', 'APEX LIGHTHOUSE'];
 export const CODEX_LAYOUT = { x: 872, y: 310, w: 396, h: 374, regionH: 150, rowH: 31, headerH: 22 };
-export const TAB_PANEL = { x: 16, y: 122, w: 296, h: 158 };
+export const TAB_PANEL = { x: 16, y: 132, w: 322, h: 172 };
 export const UI_HIT = { atlasClose: { x: 1122, y: 40, w: 92, h: 28 }, codexClose: { x: 1234, y: 318, w: 24, h: 24 }, pauseResume: { x: 548, y: 470, w: 184, h: 40 }, titleStart: { x: 430, y: 600, w: 420, h: 58 } };
 export const hitBox = (r, x, y) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;

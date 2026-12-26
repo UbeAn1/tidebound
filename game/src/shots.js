@@ -23,7 +23,7 @@ const species = (s, r, idx) => idx.forEach((i) => s.state.species.add(SPECIES_BY
 
 function harbour(sim) {
   const r = REGIONS[0];
-  scene(sim, r.x0 + 606, 4, 18.28, r.x0 + 44, 308, 'boat', 1, 45);
+  scene(sim, r.x0 + 768, 4, 18.28, r.x0 + 44, 308, 'boat', 1, 45);
   shrines(sim, 0, [0, 1, 2, 6, 7]); species(sim, 0, [0, 3]); sim.state.npcsMet.add('r0a'); sim.evaluateQuests();
 }
 

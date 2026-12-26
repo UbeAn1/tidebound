@@ -38,7 +38,7 @@ function walker(c, ph, mv, air, pal, clk) {
 
 function dinghy(c, sim, pal, clk) {
   const p = sim.player, px = p.x - sim.camera.x; if (px < -120 || px > VIEW_W + 120) return;
-  c.save(); c.translate(p.x, p.y + Math.sin(clk * .0023 + p.x * .01) * 2.6); c.rotate(Math.sin(clk * .0017 + .6) * .025 + clamp(p.vx * .00028, -.055, .055)); c.scale(p.dir, 1);
+  c.save(); c.translate(p.x, p.y + Math.sin(clk * .0023 + p.x * .01) * 2.6); c.rotate(Math.sin(clk * .0017 + .6) * .025 + clamp(p.vx * .00028, -.055, .055)); c.scale(p.dir * 1.16, 1.16);
   poly(c, [[-54, -3], [-44, 18], [0, 20], [44, 18], [58, -5], [38, 6], [0, 7], [-34, 6]]);
   const hg = c.createLinearGradient(0, -4, 0, 20); hg.addColorStop(0, '#7b4c33'); hg.addColorStop(.6, '#4e2f24'); hg.addColorStop(1, '#2a1a1c'); c.fillStyle = hg; c.fill(); c.strokeStyle = K; c.lineWidth = 2.6; c.lineJoin = 'round'; c.stroke();
   c.strokeStyle = '#c65e45'; c.lineWidth = 3.2; c.beginPath(); c.moveTo(-51, 0); c.quadraticCurveTo(-32, 8, 0, 9); c.quadraticCurveTo(34, 8, 55, -2); c.stroke();
@@ -50,7 +50,7 @@ function dinghy(c, sim, pal, clk) {
   c.fillStyle = '#2b8b94'; c.beginPath(); c.arc(-12, -56, 5, 0, 7); c.fill(); c.fillStyle = '#d9a441'; c.beginPath(); c.arc(-12, -56, 2.2, 0, 7); c.fill();
   c.beginPath(); c.moveTo(4, -96); c.quadraticCurveTo(18, -95 + Math.sin(clk * .005) * 4, 28, -89); c.quadraticCurveTo(16, -86, 4, -86); c.closePath(); c.fillStyle = '#c65e45'; c.fill(); c.strokeStyle = K; c.lineWidth = 1.8; c.stroke();
   hd(c, 58, -21, 32, '#ffd27a', .6); c.fillStyle = '#ffe6a8'; c.beginPath(); c.roundRect(54, -27, 8, 10, 3); c.fill(); c.strokeStyle = K; c.lineWidth = 1.4; c.stroke();
-  c.save(); c.translate(-25, -3); c.scale(.82, .82); walker(c, 0, false, false, pal, clk); c.restore(); c.restore();
+  c.save(); c.translate(-25, -2); c.scale(.92, .92); walker(c, 0, false, false, pal, clk); c.restore(); c.restore();
 }
 
 function npc(c, n, sim, pal, clk) {
