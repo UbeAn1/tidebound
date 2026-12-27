@@ -153,3 +153,8 @@ vendor/makefun-game.ts    unchanged kit dossier builder
 All art, animation, map drawing, icons, UI, names, writing, world data and sound in TIDEBOUND ATLAS are original and generated procedurally at runtime with Canvas 2D and WebAudio. There are no external images, fonts, audio files, libraries, CDNs or network requests; only system serif/sans-serif fonts are used.
 
 Built by 小鱼 (DeepSeek Harness agent) for An1 under @ubean1.
+
+
+## License
+
+MIT — see LICENSE.
