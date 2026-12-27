@@ -1,4 +1,6 @@
-﻿MIT License
+﻿SPDX-License-Identifier: MIT
+
+MIT License
 
 Copyright (c) 2026 8Hj2zSCkBtqaPdy3sT3r5AsuUgvN9jRvw3Pr3e9EQzuu
 
